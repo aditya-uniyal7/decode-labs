@@ -6,7 +6,6 @@ from langchain_core.prompts import PromptTemplate
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-# in-memory history (renamed, so we don't overwrite LangChain's classes)
 chat_history = []
 
 llm = ChatOpenAI(
@@ -39,7 +38,6 @@ while True:
         print("Goodbye! 👋")
         break
 
-    # build the final prompt text using the template + current history
     history_text = "\n".join(chat_history)
     final_prompt = prompt.format(history=history_text, con=con)
 
@@ -47,6 +45,5 @@ while True:
 
     print(f"Bot: {response.content}\n")
 
-    # append this turn to history so it's remembered next time
     chat_history.append(f"User: {con}")
     chat_history.append(f"Bot: {response.content}")
